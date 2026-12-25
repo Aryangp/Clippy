@@ -10,7 +10,7 @@ struct PickerView: View {
     @State private var scrollTarget: ClipItem.ID?   // set only by keyboard moves
     @FocusState private var searchFocused: Bool
 
-    private let cornerRadius: CGFloat = 26
+    private let cornerRadius = PanelStyle.cornerRadius   // same as the window clip
 
     private var filtered: [ClipItem] {
         search.isEmpty
@@ -29,7 +29,7 @@ struct PickerView: View {
         .padding(10)
         .frame(width: 320, height: 400)
         // The whole popup is one Liquid Glass sheet with rounded corners.
-        .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+        .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius, style: .continuous))
         .onAppear {
             searchFocused = true
             selection = filtered.first?.id
