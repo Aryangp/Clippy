@@ -8,17 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject private var watcher: ClipboardWatcher
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        List(watcher.history) { item in
+            Button {
+                watcher.copy(item)
+            } label: {
+                Text(item.title)
+                    .lineLimit(1)
+            }
+            .buttonStyle(.plain)
         }
-        .padding()
+        .frame(minWidth: 300, minHeight: 400)
     }
 }
 
 #Preview {
     ContentView()
+        .environmentObject(ClipboardWatcher())
 }
